@@ -1,0 +1,57 @@
+{
+  "name": "electron-boilerplate",
+  "version": "1.0.0",
+  "description": "",
+  "main": "dist/index.js",
+  "scripts": {
+    "rebuild": "npm rebuild",
+    "postinstall": "electron-builder install-app-devs",
+    "start": "cross-env NODE_ENV=development electron app/main/index.js",
+    "build": "cross-env NODE_ENV=production ts-node esbuild.mts",
+    "watch": "cross-env NODE_ENV=development ts-node esbuild.mts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@esbuild-plugins/tsconfig-paths": "^0.1.2",
+    "@preact/signals": "^2.4.0",
+    "@types/node": "^24.10.0",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.2",
+    "concurrently": "^9.2.1",
+    "cross-env": "^10.1.0",
+    "electron": "^39.1.2",
+    "electron-builder": "^26.0.12",
+    "esbuild": "^0.27.0",
+    "preact": "^10.27.2",
+    "rimraf": "^6.1.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  },
+  "build": {
+    "appId": "app.electron.boilerplate",
+    "productName": "Electron App",
+    "executableName": "electronapp",
+    "files": [
+      "./app/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "./assets",
+        "to": "assets",
+        "filter": ["**/*"]
+      }
+    ],
+    "npmRebuild": true,
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "runAfterFinish": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Electron App"
+    }
+  }
+}

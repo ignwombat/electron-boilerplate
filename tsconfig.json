@@ -1,0 +1,25 @@
+{
+    "compilerOptions": {
+        "target": "esnext",
+        "module": "esnext",
+        "moduleResolution": "bundler",
+        "lib": ["DOM", "DOM.Iterable", "ESNext"],
+        "esModuleInterop": true,
+        "skipLibCheck": true,
+        "forceConsistentCasingInFileNames": true,
+        "resolveJsonModule": true,
+        "jsx": "preserve",
+        "jsxImportSource": "react",
+        "allowUmdGlobalAccess": true,
+        "strict": true,
+
+        "rootDir": "./",
+        "outDir": "./dist",
+
+        "baseUrl": ".",
+        "paths": {
+            "@utils/*": ["./src/utils/*"],
+            "@/*": ["./src/*"]
+        }
+    }
+}
